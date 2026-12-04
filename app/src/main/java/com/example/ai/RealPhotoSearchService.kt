@@ -13,7 +13,7 @@ import java.net.URLEncoder
 import java.util.concurrent.TimeUnit
 
 private const val PHOTO_SEARCH_TAG = "RealPhotoSearch"
-private const val USER_AGENT = "NeonChatAndroid/1.0 (https://github.com/ayazbugtiofficial3-alt/Chat-Neon-answers)"
+private const val USER_AGENT = "NeonChatAndroid/1.0 (com.aistudio.neonchat.vknxp)"
 
 /**
  * Retrieves authentic, high-resolution photographs over HTTPS using Wikipedia PageImages

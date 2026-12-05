@@ -140,10 +140,14 @@ dependencies {
   "ksp"(libs.moshi.kotlin.codegen)
 }
 
+tasks.register<Delete>("cleanLegacyDownload") {
+  delete(rootProject.layout.projectDirectory.dir("download"))
+}
+
 tasks.register<Copy>("syncDownloadApk") {
-  dependsOn("assembleDebug")
+  dependsOn("assembleDebug", "cleanLegacyDownload")
   from(layout.buildDirectory.file("outputs/apk/debug/app-debug.apk"))
-  into(rootProject.layout.projectDirectory.dir("download"))
+  into(rootProject.layout.projectDirectory.dir("neon-download"))
   rename { "Neon-Chat.apk" }
 }
 

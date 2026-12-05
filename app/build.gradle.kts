@@ -16,8 +16,8 @@ android {
     applicationId = "com.aistudio.neonchat.vknxp"
     minSdk = 24
     targetSdk = 36
-    versionCode = 1
-    versionName = "1.0"
+    versionCode = 2
+    versionName = "2.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -144,5 +144,6 @@ tasks.register<Copy>("syncDownloadApk") {
   dependsOn("assembleDebug")
   from(layout.buildDirectory.file("outputs/apk/debug/app-debug.apk"))
   into(rootProject.layout.projectDirectory.dir("download"))
+  rename { "Neon-Chat.apk" }
 }
 

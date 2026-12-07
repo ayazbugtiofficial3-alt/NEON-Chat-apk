@@ -56,32 +56,32 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Neon-Chat-APK
+          name: NeonChat-APK
           path: app/build/outputs/apk/debug/app-debug.apk
 
-      - name: Update download/Neon-Chat.apk in repo
+      - name: Update download/NeonChat.apk in repo
         run: |
           mkdir -p download
-          cp app/build/outputs/apk/debug/app-debug.apk download/Neon-Chat.apk
+          cp app/build/outputs/apk/debug/app-debug.apk download/NeonChat.apk
           git rm -rf --ignore-unmatch neon-download
-          git rm -f --ignore-unmatch download/app-debug.apk
+          git rm -f --ignore-unmatch download/app-debug.apk download/Neon-Chat.apk
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f download/Neon-Chat.apk
+          git add -f download/NeonChat.apk
           if ! git diff --cached --quiet; then
-            git commit -m "Update download/Neon-Chat.apk v2.0 [skip ci]"
+            git commit -m "Sync working NeonChat.apk inside download folder [skip ci]"
             git pull --rebase origin main || true
             git push
           fi
 
-      - name: Publish Latest Neon Chat APK Release
+      - name: Publish Latest NeonChat APK Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view latest >/dev/null 2>&1; then
-            gh release upload latest download/Neon-Chat.apk --clobber
+            gh release upload latest download/NeonChat.apk --clobber
           else
-            gh release create latest download/Neon-Chat.apk \
+            gh release create latest download/NeonChat.apk \
               --title "Neon Chat v2.0" \
-              --notes "Latest Neon Chat APK build from main branch"
+              --notes "Latest NeonChat.apk build from main branch"
           fi

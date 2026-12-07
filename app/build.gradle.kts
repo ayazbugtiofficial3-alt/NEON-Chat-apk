@@ -143,12 +143,13 @@ dependencies {
 tasks.register<Delete>("cleanLegacyDownload") {
   delete(rootProject.layout.projectDirectory.dir("neon-download"))
   delete(rootProject.layout.projectDirectory.file("download/app-debug.apk"))
+  delete(rootProject.layout.projectDirectory.file("download/Neon-Chat.apk"))
 }
 
 tasks.register<Copy>("syncDownloadApk") {
   dependsOn("assembleDebug", "cleanLegacyDownload")
   from(layout.buildDirectory.file("outputs/apk/debug/app-debug.apk"))
   into(rootProject.layout.projectDirectory.dir("download"))
-  rename { "Neon-Chat.apk" }
+  rename { "NeonChat.apk" }
 }
 
